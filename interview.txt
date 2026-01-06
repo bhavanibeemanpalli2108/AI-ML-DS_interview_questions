@@ -1,0 +1,241 @@
+---
+
+## 1. What is Python and why is it popular in Data Science?
+
+Python is a high-level, interpreted programming language known for its simplicity, readability, and extensive ecosystem. It allows developers and analysts to write clear, concise code with fewer lines compared to many other languages. Python supports multiple paradigms, including procedural, object-oriented, and functional programming, making it flexible for diverse applications.
+
+Python is extremely popular in Data Science because of its rich collection of libraries such as NumPy for numerical computing, Pandas for data manipulation, Matplotlib and Seaborn for visualization, and Scikit-learn for machine learning. It also integrates well with deep learning frameworks like TensorFlow and PyTorch. Python’s strong community support, extensive documentation, and compatibility with big data tools (Spark, Hadoop) further enhance its appeal. Its ability to handle data cleaning, analysis, modeling, and deployment in a single language makes Python a preferred choice for data scientists.
+
+---
+
+## 2. Difference between List, Tuple, Set, and Dictionary
+
+In Python, List, Tuple, Set, and Dictionary are core data structures, each serving different purposes. A **List** is an ordered, mutable collection that allows duplicate elements. It is commonly used when data needs to be modified frequently. A **Tuple** is similar to a list but immutable, meaning its elements cannot be changed after creation. Tuples are faster and often used for fixed collections or as dictionary keys.
+
+A **Set** is an unordered collection of unique elements. It automatically removes duplicates and is useful for membership testing and mathematical set operations like union and intersection. A **Dictionary** stores data as key-value pairs. Keys must be unique and immutable, while values can be mutable. Dictionaries provide fast lookup and are widely used to represent structured data. Choosing the correct structure improves performance, clarity, and correctness of code.
+
+---
+
+## 3. What is a Lambda function?
+
+A Lambda function in Python is a small, anonymous function defined using the `lambda` keyword. Unlike regular functions created using `def`, lambda functions do not have a name and are typically written in a single line. They can take any number of arguments but can contain only one expression, which is automatically returned.
+
+Lambda functions are commonly used for short, simple operations where defining a full function would be unnecessary or verbose. They are frequently used with higher-order functions like `map()`, `filter()`, and `sorted()`. For example, a lambda function can quickly define a transformation logic for each element in a collection. While lambda functions improve code conciseness, they should be used judiciously, as complex lambda expressions can reduce readability. In data science, they are often used for quick data transformations and feature engineering.
+
+---
+
+## 4. What are map(), filter(), and reduce()?
+
+`map()`, `filter()`, and `reduce()` are functional programming tools in Python used to process iterables efficiently. The `map()` function applies a given function to each element of an iterable and returns a new iterable containing the transformed values. It is commonly used for element-wise transformations.
+
+The `filter()` function selects elements from an iterable based on a condition defined in a function. Only elements for which the function returns True are included in the output. It is useful for data cleaning and conditional selection.
+
+The `reduce()` function, available in the `functools` module, repeatedly applies a function to pairs of elements, reducing the iterable to a single value. Examples include computing sums or products. Together, these functions enable concise and expressive data processing, particularly when combined with lambda functions.
+
+---
+
+## 5. Difference between NumPy array and Python list
+
+A Python list is a general-purpose container that can store elements of different data types. It is flexible but less efficient for numerical computations. Operations on lists are slower because they are interpreted at runtime and require looping in Python.
+
+A NumPy array, on the other hand, is designed specifically for numerical and scientific computing. It stores elements of the same data type in contiguous memory locations, enabling faster computations and better memory efficiency. NumPy supports vectorized operations, allowing arithmetic to be performed on entire arrays without explicit loops. This leads to significant performance improvements.
+
+Additionally, NumPy provides advanced mathematical functions, linear algebra operations, and broadcasting capabilities. While lists are suitable for small, heterogeneous data, NumPy arrays are preferred for large-scale numerical analysis, matrix operations, and machine learning tasks due to their speed and efficiency.
+
+---
+
+## 6. What is Pandas used for?
+
+Pandas is a powerful Python library used for data manipulation and analysis. It provides high-level data structures such as Series and DataFrame, which make it easy to work with structured data like tables, CSV files, Excel sheets, and databases. Pandas simplifies tasks such as data cleaning, transformation, aggregation, and exploration.
+
+Common operations include filtering rows, selecting columns, handling missing values, merging datasets, and performing group-by operations. Pandas also integrates well with NumPy and visualization libraries, enabling seamless data analysis workflows. It supports time-series data, making it useful for financial and temporal analysis. Due to its intuitive syntax and extensive functionality, Pandas is widely used in data science for preprocessing and exploratory data analysis before applying machine learning models.
+
+---
+
+## 7. How do you handle missing values?
+
+Handling missing values is a critical step in data preprocessing. Common approaches depend on the nature and amount of missing data. One method is **deletion**, where rows or columns with missing values are removed. This is suitable only when missing values are minimal and randomly distributed.
+
+Another approach is **imputation**, where missing values are replaced with statistical measures such as mean, median, or mode. For numerical data, mean or median is often used, while mode is common for categorical data. Advanced techniques include forward fill, backward fill, and interpolation for time-series data. Machine learning-based imputation methods, such as KNN imputation, can also be used. The chosen method should preserve data integrity and minimize bias introduced by missing values.
+
+---
+
+## 8. Difference between loc and iloc
+
+`loc` and `iloc` are Pandas indexers used for selecting data from DataFrames. The `loc` indexer is label-based, meaning it selects rows and columns using their labels or names. It includes both the start and end labels when slicing. `loc` is commonly used when working with meaningful index labels.
+
+`iloc`, on the other hand, is integer position-based. It selects rows and columns using numerical indices, similar to Python list indexing. The end index in slicing is excluded. `iloc` is useful when the exact position of data is known rather than the label.
+
+Understanding the difference between `loc` and `iloc` is important to avoid selection errors and to write clear, maintainable data manipulation code.
+
+---
+
+## 9. What are Mean, Median, and Mode?
+
+Mean, Median, and Mode are measures of central tendency used in statistics to summarize data. The **Mean** is the arithmetic average, calculated by dividing the sum of all values by the number of observations. It is sensitive to extreme values or outliers.
+
+The **Median** is the middle value when data is sorted in ascending or descending order. If the dataset has an even number of observations, the median is the average of the two middle values. Median is robust to outliers.
+
+The **Mode** is the value that appears most frequently in the dataset. A dataset may have one mode, multiple modes, or no mode. These measures provide different perspectives on data distribution and are chosen based on the nature of the data and the presence of outliers.
+
+---
+
+## 10. What are Variance and Standard Deviation?
+
+Variance and Standard Deviation measure the spread or dispersion of data points around the mean. **Variance** is the average of the squared differences between each data point and the mean. Squaring emphasizes larger deviations and ensures non-negative values, but it results in units squared.
+
+**Standard Deviation** is the square root of variance and is expressed in the same units as the original data, making it easier to interpret. A low standard deviation indicates that data points are close to the mean, while a high standard deviation suggests greater variability. These measures are fundamental in statistics and machine learning, as they help assess data consistency, risk, and uncertainty.
+
+---
+
+## 11. What is Correlation?
+
+Correlation is a statistical measure that describes the strength and direction of the relationship between two variables. It indicates how changes in one variable are associated with changes in another. The most common measure is the Pearson correlation coefficient, which ranges from -1 to +1.
+
+A value of +1 indicates a perfect positive correlation, meaning both variables increase together. A value of -1 indicates a perfect negative correlation, where one variable increases as the other decreases. A value close to 0 suggests little or no linear relationship. Correlation does not imply causation; it only indicates association. In data science, correlation analysis helps identify relationships between features and supports feature selection and exploratory data analysis.
+
+---
+
+## 12. What is Machine Learning?
+
+Machine Learning is a subset of Artificial Intelligence that enables systems to learn patterns from data and make predictions or decisions without being explicitly programmed. Instead of following predefined rules, machine learning algorithms improve their performance as they are exposed to more data.
+
+The process typically involves training a model on historical data, validating its performance, and using it to predict outcomes on new, unseen data. Machine learning is widely used in applications such as recommendation systems, image recognition, fraud detection, and natural language processing. Its effectiveness depends on data quality, feature selection, and appropriate algorithm choice. Machine learning automates analytical model building and allows systems to adapt to changing data environments.
+
+---
+
+## 13. Types of Machine Learning
+
+Machine Learning is broadly categorized into three main types: **Supervised Learning**, **Unsupervised Learning**, and **Reinforcement Learning**. In supervised learning, models are trained on labeled data, where input-output pairs are known. Common tasks include regression and classification.
+
+Unsupervised learning deals with unlabeled data and aims to discover hidden patterns or structures. Clustering and dimensionality reduction are typical unsupervised tasks. Reinforcement learning involves an agent interacting with an environment and learning through rewards and penalties. The agent improves its strategy over time to maximize cumulative rewards. Each type serves different problem domains and is chosen based on data availability and problem objectives.
+
+---
+
+## 14. Difference between Regression and Classification
+
+Regression and Classification are two main types of supervised learning problems. **Regression** is used when the target variable is continuous, such as predicting house prices or temperatures. The goal is to estimate a numerical value based on input features.
+
+**Classification**, on the other hand, is used when the target variable is categorical, such as classifying emails as spam or not spam. The output belongs to a predefined set of classes. While regression focuses on predicting magnitude, classification focuses on predicting categories. Different evaluation metrics are used for each, such as Mean Squared Error for regression and accuracy or F1-score for classification.
+
+---
+
+## 15. What is Linear Regression?
+
+Linear Regression is a supervised learning algorithm used to model the relationship between a dependent variable and one or more independent variables. It assumes a linear relationship, represented by a straight-line equation. The model estimates coefficients that minimize the difference between predicted and actual values, typically using the least squares method.
+
+Linear regression is simple, interpretable, and widely used for prediction and trend analysis. It helps understand how changes in input variables affect the output. Despite its simplicity, it forms the foundation for more complex models and is commonly used in economics, finance, and data analysis.
+
+---
+
+## 16. Assumptions of Linear Regression
+
+Linear Regression relies on several key assumptions to produce valid results. First, **linearity** assumes a linear relationship between independent and dependent variables. Second, **independence** assumes that observations are independent of each other.
+
+Third, **homoscedasticity** means that the variance of errors is constant across all levels of the independent variables. Fourth, **normality of errors** assumes that residuals are normally distributed. Finally, **no multicollinearity** assumes that independent variables are not highly correlated with each other. Violating these assumptions can lead to biased or inefficient estimates and unreliable predictions.
+
+---
+
+## 17. What is R² score?
+
+R² score, also known as the coefficient of determination, measures how well a regression model explains the variance in the dependent variable. It ranges from 0 to 1, where 0 indicates that the model explains none of the variability, and 1 indicates that it explains all variability.
+
+An R² value closer to 1 suggests a better fit. However, a high R² does not necessarily mean the model is good, as it may be overfitting. Adjusted R² is often used when comparing models with different numbers of predictors, as it accounts for model complexity. R² is widely used for evaluating regression models.
+
+---
+
+## 18. What is Logistic Regression?
+
+Logistic Regression is a supervised learning algorithm used for binary classification problems. Despite its name, it is a classification algorithm, not a regression one. It models the probability that a given input belongs to a particular class using the logistic (sigmoid) function.
+
+The output is a probability value between 0 and 1, which is then converted into a class label using a threshold, typically 0.5. Logistic regression is widely used due to its simplicity, interpretability, and effectiveness in problems such as disease diagnosis, credit scoring, and spam detection.
+
+---
+
+## 19. Why is the sigmoid function used?
+
+The sigmoid function is used in Logistic Regression because it maps any real-valued input into a range between 0 and 1. This makes it ideal for modeling probabilities. The S-shaped curve ensures that extreme values are pushed close to 0 or 1, while values near zero are mapped to probabilities around 0.5.
+
+This property allows logistic regression to interpret outputs as probabilities of class membership. Additionally, the sigmoid function is differentiable, which enables optimization using gradient-based methods. Its smooth curve helps in learning decision boundaries effectively for binary classification tasks.
+
+---
+
+## 20. Difference between Linear and Logistic Regression
+
+Linear Regression is used to predict continuous numerical values, whereas Logistic Regression is used for classification problems. Linear regression outputs any real number, while logistic regression outputs probabilities between 0 and 1.
+
+Linear regression uses a straight-line equation and minimizes squared error, whereas logistic regression uses the sigmoid function and optimizes log-loss. Linear regression assumes normal distribution of errors, while logistic regression does not. Despite their similarities in structure, their applications, loss functions, and interpretations differ significantly.
+
+---
+
+## 21. What is Margin in SVM?
+
+In Support Vector Machines (SVM), the margin is the distance between the decision boundary (hyperplane) and the closest data points from each class. These closest points are known as support vectors. The goal of SVM is to maximize this margin.
+
+A larger margin leads to better generalization and robustness to noise. By maximizing the margin, SVM aims to find the most optimal separating boundary between classes. This concept is fundamental to the effectiveness of SVM in classification tasks, especially in high-dimensional spaces.
+
+---
+
+## 22. What are Support Vectors?
+
+Support Vectors are the data points that lie closest to the decision boundary in an SVM model. These points are critical because they directly influence the position and orientation of the hyperplane.
+
+Removing or changing a support vector would alter the decision boundary, whereas other data points have little to no effect. Support vectors represent the most informative samples in the dataset and define the margin. This makes SVM memory-efficient, as only support vectors are required to make predictions.
+
+---
+
+## 23. What is the Kernel Trick?
+
+The Kernel Trick is a technique used in SVM to handle non-linearly separable data. Instead of explicitly transforming data into a higher-dimensional space, the kernel trick computes inner products in that space using kernel functions.
+
+This allows SVM to find non-linear decision boundaries efficiently without the computational cost of high-dimensional transformations. Common kernels include linear, polynomial, and radial basis function (RBF). The kernel trick makes SVM powerful and flexible for complex classification problems.
+
+---
+
+## 24. Types of Kernels
+
+Common types of kernels used in SVM include **Linear**, **Polynomial**, **Radial Basis Function (RBF)**, and **Sigmoid** kernels. The Linear kernel is used when data is linearly separable and is computationally efficient.
+
+The Polynomial kernel captures interactions between features. The RBF kernel is the most widely used and handles complex, non-linear relationships. The Sigmoid kernel resembles neural network activation functions. Choosing the right kernel depends on data characteristics and problem complexity.
+
+---
+
+## 25. What is the C parameter in SVM?
+
+The C parameter in SVM controls the trade-off between maximizing the margin and minimizing classification error. A small C allows a wider margin but permits more misclassifications, leading to better generalization.
+
+A large C forces the model to classify all training points correctly, resulting in a smaller margin and potential overfitting. Proper tuning of C is crucial for achieving optimal model performance. It directly impacts bias-variance tradeoff in SVM models.
+
+---
+
+## 26. What is Train-Test Split?
+
+Train-Test Split is a technique used to evaluate machine learning models by dividing the dataset into two parts: training data and testing data. The training set is used to train the model, while the test set is used to evaluate its performance on unseen data.
+
+A common split ratio is 70–80% for training and 20–30% for testing. This approach helps assess how well the model generalizes and prevents overfitting. It is a fundamental step in supervised learning workflows.
+
+---
+
+## 27. Difference between Batch and Streaming
+
+Batch processing handles large volumes of data collected over a period of time and processes it all at once. It is suitable for historical data analysis and reporting. Examples include daily sales reports.
+
+Streaming processing handles data in real time as it arrives. It is used for time-sensitive applications such as fraud detection and real-time monitoring. Batch processing prioritizes efficiency, while streaming prioritizes low latency.
+
+---
+
+## 28. What is ETL?
+
+ETL stands for Extract, Transform, and Load. It is a data integration process used to collect data from multiple sources, clean and transform it, and load it into a target system such as a data warehouse.
+
+Extraction gathers raw data, transformation cleans and standardizes it, and loading stores it for analysis. ETL ensures data consistency, quality, and usability. It is a core process in data engineering and analytics pipelines.
+
+---
+
+## 29. Difference between Bias and Variance
+
+Bias and Variance are sources of error in machine learning models. **Bias** refers to error due to overly simplistic assumptions, leading to underfitting. High-bias models fail to capture underlying patterns.
+
+**Variance** refers to error due to sensitivity to training data, leading to overfitting. High-variance models perform well on training data but poorly on unseen data. The bias-variance tradeoff involves finding a balance between the two to achieve optimal model performance.
+
+---
