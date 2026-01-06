@@ -8,7 +8,7 @@ Python is extremely popular in Data Science because of its rich collection of li
 
 ---
 
-## ***2. Difference between List, Tuple, Set, and Dictionary***
+## 2. Difference between List, Tuple, Set, and Dictionary
 
 In Python, List, Tuple, Set, and Dictionary are core data structures, each serving different purposes. A **List** is an ordered, mutable collection that allows duplicate elements. It is commonly used when data needs to be modified frequently. A **Tuple** is similar to a list but immutable, meaning its elements cannot be changed after creation. Tuples are faster and often used for fixed collections or as dictionary keys.
 
